@@ -200,3 +200,19 @@ details summary { cursor: pointer; font-weight: 600; margin-bottom: 8px; }
 
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; vertical-align: -2px; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Hoja de acciones */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; }
+.sheet { width: 100%; padding: 10px 10px calc(10px + var(--safe-b)); display: grid; gap: 8px; animation: up .18s ease-out; }
+@keyframes up { from { transform: translateY(30px); opacity: 0; } }
+.sheet-btn { display: grid; gap: 2px; text-align: left; border: 0; border-radius: 14px; padding: 14px 16px; background: var(--card); color: var(--ink); }
+.sheet-btn span { font-size: 13px; color: var(--muted); }
+.sheet-btn.cancel { text-align: center; font-weight: 600; color: var(--accent); }
+
+/* Añadir desde enlace */
+.link-input { display: grid; gap: 8px; margin-bottom: 12px; }
+.link-input textarea { width: 100%; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 10px 12px; font-size: 16px; resize: none; }
+.product-card h2 { margin-top: 10px; }
+.product-img { display: grid; place-items: center; aspect-ratio: 3 / 4; max-height: 52vh; margin: 0 auto; background: #fff; border-radius: 12px; overflow: hidden; }
+.product-img img { width: 100%; height: 100%; object-fit: contain; }
+.kv b { text-align: right; max-width: 65%; }

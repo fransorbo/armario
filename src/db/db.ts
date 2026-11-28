@@ -93,6 +93,9 @@ export interface QueueItem {
   cutoutId?: string;
   thumbId?: string;
   draft?: Partial<Garment>;
+  /** Origen: foto propia o ficha de una tienda (los datos de la tienda mandan sobre la IA). */
+  source?: 'foto' | 'enlace';
+  productDraft?: Partial<Garment>;
 }
 
 export interface Setting { key: string; value: unknown }
@@ -134,6 +137,8 @@ export interface Settings {
   aiBgRemoval: boolean;
   aiTagging: boolean;
   persistAsked?: boolean;
+  /** URL del Worker de Cloudflare que lee páginas de tiendas. */
+  linkProxyUrl?: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {

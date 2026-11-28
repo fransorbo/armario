@@ -56,7 +56,8 @@ export function suggestionsToDraft(c: Classification): { draft: Partial<Garment>
     draft.name = sub.es;
     ai.subcategory = { value: sub.id, confidence: round(top.p) };
   }
-  if (pat && PATTERNS.some((p) => p.id === pat.id)) {
+  // Si la IA duda con el estampado, mejor no proponer nada
+  if (pat && pat.p >= 0.5 && PATTERNS.some((p) => p.id === pat.id)) {
     draft.pattern = pat.id;
     ai.pattern = { value: pat.id, confidence: round(pat.p) };
   }

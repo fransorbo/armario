@@ -20,6 +20,7 @@ export default function Closet() {
   const [showFilters, setShowFilters] = useState(false);
   const [showArchived, setShowArchived] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [menu, setMenu] = useState(false);
 
   const garments = useLiveQuery(() => db.garments.toArray(), []) ?? [];
   const logs = useLiveQuery(() => db.wearLogs.toArray(), []) ?? [];
@@ -63,8 +64,21 @@ export default function Closet() {
     <div className="page">
       <Header
         title="Armario"
-        right={<button className="primary-sm" disabled={adding} onClick={() => fileRef.current?.click()}>{adding ? 'Leyendo…' : '+ Añadir'}</button>}
+        right={<button className="primary-sm" disabled={adding} onClick={() => setMenu(true)}>{adding ? 'Leyendo…' : '+ Añadir'}</button>}
       />
+      {menu && (
+        <div className="sheet-backdrop" onClick={() => setMenu(false)}>
+          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+            <button className="sheet-btn" onClick={() => { setMenu(false); fileRef.current?.click(); }}>
+              <b>Fotos</b><span>Haz una foto o elige una o varias del carrete</span>
+            </button>
+            <button className="sheet-btn" onClick={() => { setMenu(false); nav('/anadir-enlace'); }}>
+              <b>Enlace de una tienda</b><span>Pega el enlace y se rellenan nombre, precio, composición y foto</span>
+            </button>
+            <button className="sheet-btn cancel" onClick={() => setMenu(false)}>Cancelar</button>
+          </div>
+        </div>
+      )}
       <input ref={fileRef} type="file" accept="image/*" multiple hidden onChange={(e) => { onFiles(e.target.files); e.target.value = ''; }} />
 
       {queueCount > 0 && (

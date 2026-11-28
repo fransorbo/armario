@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Garment } from '../db/db';
 import { confirmQueueItem, discardQueueItem, emptyGarment, onQueueProgress, retryQueueItem, runQueue } from '../lib/garments';
@@ -11,6 +11,11 @@ export function ReviewList() {
   const nav = useNavigate();
   const items = useLiveQuery(() => db.queue.orderBy('createdAt').toArray(), []) ?? [];
   const [progress, setProgress] = useState<Record<string, string>>({});
+  // Al añadir desde un enlace, abrir la revisión en cuanto esté lista
+  const [params] = useSearchParams();
+  const nuevo = params.get('nuevo');
+  const nuevoListo = items.some((i) => i.id === nuevo && i.state === 'listo');
+  useEffect(() => { if (nuevo && nuevoListo) nav(`/revisar/${nuevo}`, { replace: true }); }, [nuevo, nuevoListo, nav]);
 
   useEffect(() => {
     void runQueue();

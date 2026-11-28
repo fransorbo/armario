@@ -74,6 +74,8 @@ async function processQueueItem(item: QueueItem) {
       Object.assign(draft.ai!, ai);
       await db.embeddings.put({ id: `queue:${item.id}`, ownerId: item.id, ownerType: 'garment', model: EMBEDDING_MODEL, vector: r.embedding });
     }
+    // Si viene de una tienda, sus datos (nombre, tipo, composición, color…) mandan sobre la IA
+    if (item.productDraft) Object.assign(draft, item.productDraft);
     await db.queue.update(item.id, { state: 'listo', cutoutId, thumbId, draft });
   } catch (e) {
     await db.queue.update(item.id, { state: 'error', error: e instanceof Error ? e.message : String(e) });

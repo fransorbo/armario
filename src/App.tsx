@@ -6,6 +6,7 @@ import Closet from './pages/Closet';
 import GarmentPage from './pages/GarmentPage';
 import { ReviewItem, ReviewList } from './pages/Review';
 import LogDay from './pages/LogDay';
+import AddFromLink from './pages/AddFromLink';
 import CalendarPage from './pages/CalendarPage';
 const Settings = lazy(() => import('./pages/Settings'));
 import { runQueue } from './lib/garments';
@@ -43,6 +44,7 @@ export default function App() {
           <Route path="/" element={<Today />} />
           <Route path="/armario" element={<Closet />} />
           <Route path="/prenda/:id" element={<GarmentPage />} />
+          <Route path="/anadir-enlace" element={<AddFromLink />} />
           <Route path="/revisar" element={<ReviewList />} />
           <Route path="/revisar/:id" element={<ReviewItem />} />
           <Route path="/registro/:date" element={<LogDay />} />

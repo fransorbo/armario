@@ -5,6 +5,7 @@ import { buildBackupZip, readBackupZip, restoreBackup, shareOrDownload } from '.
 import { requestPersistence, storageInfo, type StorageInfo } from '../lib/storage';
 import { formatBytes, isStandalone } from '../lib/util';
 import { Header } from '../components/ui';
+import { DEFAULT_LINK_PROXY } from '../lib/links';
 
 export default function Settings() {
   const settings = useLiveQuery(() => getSettings(), []);
@@ -91,6 +92,8 @@ export default function Settings() {
         )}
       </section>
 
+      <LinkProxySettings current={settings.linkProxyUrl} />
+
       <section className="card">
         <h2>IA en el dispositivo</h2>
         <label className="check"><input type="checkbox" checked={settings.aiBgRemoval} onChange={(e) => setSetting('aiBgRemoval', e.target.checked)} /> Quitar el fondo de las fotos</label>
@@ -110,5 +113,41 @@ export default function Settings() {
         </p>
       </section>
     </div>
+  );
+}
+
+function LinkProxySettings({ current }: { current?: string }) {
+  const [value, setValue] = useState(current ?? '');
+  const [status, setStatus] = useState<string>();
+  useEffect(() => setValue(current ?? ''), [current]);
+
+  async function saveAndTest() {
+    const custom = value.trim().replace(/\/+$/, '');
+    if (custom && !/^https:\/\/[^/]+$/.test(custom)) return setStatus('Debe ser una dirección https://…workers.dev');
+    await setSetting('linkProxyUrl', custom || undefined);
+    const url = custom || DEFAULT_LINK_PROXY;
+    setStatus('Probando…');
+    try {
+      const res = await fetch(`${url}?url=${encodeURIComponent('https://example.com/')}`);
+      setStatus(res.ok ? 'Funciona ✓' : `Respondió ${res.status}: ${await res.text()}`);
+    } catch {
+      setStatus('No responde. Revisa la dirección.');
+    }
+  }
+
+  return (
+    <section className="card">
+      <h2>Leer enlaces de tiendas</h2>
+      <p className="small muted">
+        Para rellenar una prenda desde su enlace se usa un pequeño servicio gratuito en tu cuenta de Cloudflare
+        (el navegador no deja leer páginas de otras webs). Solo recibe el enlace del producto; nunca tus fotos ni tus datos.
+      </p>
+      <label className="field">
+        <span>Dirección del servicio (vacío = la tuya por defecto)</span>
+        <input type="url" placeholder={DEFAULT_LINK_PROXY} value={value} onChange={(e) => setValue(e.target.value)} />
+      </label>
+      <button className="secondary wide" onClick={saveAndTest}>Probar</button>
+      {status && <p className="small">{status}</p>}
+    </section>
   );
 }
