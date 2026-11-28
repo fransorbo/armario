@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probador</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Probador</h1>
+  <nav>
+    <button data-tab="probador" class="active">Probador</button>
+    <button data-tab="prendas">Prendas</button>
+    <button data-tab="perfil">Mi perfil</button>
+  </nav>
+</header>
+
+<main>
+  <div id="banner" class="banner" hidden></div>
+
+  <!-- PROBADOR -->
+  <section id="tab-probador" class="tab">
+    <div class="step">
+      <h2><span class="n">1</span> Tu foto</h2>
+      <div id="pick-photo" class="picker"></div>
+    </div>
+    <div class="step">
+      <h2><span class="n">2</span> La prenda</h2>
+      <div id="pick-garment" class="picker"></div>
+    </div>
+
+    <div id="fit-area" class="step" hidden>
+      <h2><span class="n">3</span> Ajuste por medidas</h2>
+      <div id="fit-report"></div>
+    </div>
+
+    <div id="tryon-area" class="step" hidden>
+      <h2><span class="n">4</span> Cómo se ve</h2>
+      <div class="row controls">
+        <label>Modelo
+          <select id="tryon-model">
+            <option value="tryon-v1.6">Try-On v1.6 (estable, 1 crédito)</option>
+            <option value="tryon-max">Try-On Max (más realista, 2+ créditos)</option>
+          </select>
+        </label>
+        <label>Calidad
+          <select id="tryon-quality">
+            <option value="rapida">Rápida</option>
+            <option value="equilibrada" selected>Equilibrada</option>
+            <option value="calidad">Máxima</option>
+          </select>
+        </label>
+        <button id="tryon-go" class="primary">Generar prueba</button>
+      </div>
+      <p id="tryon-status" class="muted"></p>
+      <div id="tryon-result"></div>
+    </div>
+
+    <div class="step">
+      <h2>Historial de pruebas</h2>
+      <div id="history" class="history"></div>
+    </div>
+  </section>
+
+  <!-- PRENDAS -->
+  <section id="tab-prendas" class="tab" hidden>
+    <div class="row between">
+      <h2>Prendas</h2>
+      <button id="new-garment" class="primary">+ Añadir prenda</button>
+    </div>
+    <div id="garment-list" class="cards"></div>
+
+    <form id="garment-form" class="panel" hidden>
+      <h2 id="garment-form-title">Nueva prenda</h2>
+      <input type="hidden" name="id">
+      <div class="grid2">
+        <label>Nombre<input name="name" required placeholder="Camisa Oxford azul"></label>
+        <label>Marca<input name="brand"></label>
+        <label>Categoría
+          <select name="category"></select>
+        </label>
+        <label>¿Es tuya o de la wishlist?
+          <select name="source">
+            <option value="armario">En mi armario</option>
+            <option value="wishlist">Wishlist (aún no la tengo)</option>
+          </select>
+        </label>
+        <label>Enlace de compra<input name="url" type="url" placeholder="https://"></label>
+        <label>Precio<input name="price" type="number" step="0.01" min="0"></label>
+      </div>
+
+      <div class="grid2">
+        <label>Foto de la prenda
+          <input name="image" type="file" accept="image/*">
+          <small>Mejor de frente, sobre fondo liso, sin persona (o foto de producto).</small>
+        </label>
+        <div class="preview" id="garment-preview"></div>
+        <label>Tipo de foto
+          <select name="photo_type">
+            <option value="auto">Detectar automáticamente</option>
+            <option value="flat-lay">Prenda extendida / producto</option>
+            <option value="model">Puesta en una persona</option>
+          </select>
+        </label>
+        <label>Instrucción para el probador (solo Try-On Max)
+          <input name="tryon_prompt" placeholder="por fuera del pantalón, mangas remangadas…">
+        </label>
+      </div>
+
+      <h3>Tabla de tallas</h3>
+      <div class="grid2">
+        <label>¿Qué mide la tabla?
+          <select name="chart_type">
+            <option value="prenda">Medidas de la prenda (más fiable)</option>
+            <option value="cuerpo">Medidas del cuerpo (rangos de la marca)</option>
+          </select>
+        </label>
+        <label>Ajuste que buscas
+          <select name="fit_preference">
+            <option value="">El de mi perfil</option>
+            <option value="ajustado">Ajustado</option>
+            <option value="regular">Regular</option>
+            <option value="holgado">Holgado / oversize</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="flat"> Pecho/cintura/cadera medidos en plano (de lado a lado)</label>
+        <label class="check"><input type="checkbox" name="stretch"> Tejido elástico</label>
+      </div>
+      <p class="muted" id="chart-help"></p>
+      <div class="table-wrap"><table id="size-table"></table></div>
+      <button type="button" id="add-size">+ Añadir talla</button>
+      <label class="inline">Talla que tienes o miras
+        <input name="owned_size" placeholder="M" size="6">
+      </label>
+
+      <div class="row end">
+        <button type="button" id="cancel-garment">Cancelar</button>
+        <button type="submit" class="primary">Guardar prenda</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- PERFIL -->
+  <section id="tab-perfil" class="tab" hidden>
+    <form id="profile-form" class="panel">
+      <h2>Tus medidas (cm)</h2>
+      <p class="muted">Mide sobre ropa interior, con cinta flexible, sin apretar. Basta con altura, pecho, cintura y cadera; el resto mejora el cálculo de largos.</p>
+      <div class="grid3" id="measure-fields"></div>
+      <label>Ajuste que sueles preferir
+        <select name="preferencia">
+          <option value="regular">Regular</option>
+          <option value="ajustado">Ajustado</option>
+          <option value="holgado">Holgado</option>
+        </select>
+      </label>
+      <div class="row end"><button type="submit" class="primary">Guardar medidas</button></div>
+    </form>
+
+    <div class="panel">
+      <h2>Tus fotos para el probador</h2>
+      <ul class="tips">
+        <li>Cuerpo entero, de frente, con los brazos un poco separados del cuerpo.</li>
+        <li>Ropa ajustada y lisa, fondo neutro, buena luz.</li>
+        <li>Cámara a la altura de la cintura, a 2–3 m.</li>
+      </ul>
+      <div class="row">
+        <select id="photo-pose">
+          <option value="frente">De frente</option>
+          <option value="tres-cuartos">Tres cuartos</option>
+          <option value="perfil">De perfil</option>
+        </select>
+        <label class="button">Subir foto<input id="photo-input" type="file" accept="image/*" hidden></label>
+      </div>
+      <div id="photo-list" class="cards small"></div>
+    </div>
+  </section>
+</main>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

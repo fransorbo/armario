@@ -1,0 +1,78 @@
+{
+  "categories": {
+    "top": "Parte de arriba",
+    "bottom": "Parte de abajo",
+    "outerwear": "Abrigo y chaqueta",
+    "dress": "Vestido y mono",
+    "shoes": "Calzado",
+    "accessory": "Accesorio"
+  },
+  "subcategories": [
+    { "id": "camiseta", "es": "Camiseta", "en": "short sleeve t-shirt", "category": "top", "seasons": ["primavera", "verano", "otono"], "tempMin": 16, "tempMax": 35, "formality": 1, "volumeL": 1 },
+    { "id": "camiseta-ml", "es": "Camiseta de manga larga", "en": "long sleeve t-shirt", "category": "top", "seasons": ["primavera", "otono", "invierno"], "tempMin": 10, "tempMax": 24, "formality": 1, "volumeL": 1.2 },
+    { "id": "tirantes", "es": "Camiseta de tirantes", "en": "sleeveless tank top", "category": "top", "seasons": ["verano"], "tempMin": 22, "tempMax": 40, "formality": 1, "volumeL": 0.6 },
+    { "id": "polo", "es": "Polo", "en": "polo shirt with collar", "category": "top", "seasons": ["primavera", "verano"], "tempMin": 16, "tempMax": 32, "formality": 2, "volumeL": 1.2 },
+    { "id": "camisa", "es": "Camisa", "en": "button-down shirt", "category": "top", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": 10, "tempMax": 30, "formality": 3, "volumeL": 1.5 },
+    { "id": "blusa", "es": "Blusa", "en": "blouse", "category": "top", "seasons": ["primavera", "verano", "otono"], "tempMin": 14, "tempMax": 30, "formality": 3, "volumeL": 1.2 },
+    { "id": "jersey", "es": "Jersey", "en": "knit sweater", "category": "top", "seasons": ["otono", "invierno"], "tempMin": 0, "tempMax": 16, "formality": 2, "volumeL": 3 },
+    { "id": "cuello-alto", "es": "Jersey de cuello alto", "en": "turtleneck sweater", "category": "top", "seasons": ["otono", "invierno"], "tempMin": -5, "tempMax": 14, "formality": 3, "volumeL": 3 },
+    { "id": "cardigan", "es": "Cárdigan", "en": "cardigan with buttons", "category": "top", "seasons": ["primavera", "otono", "invierno"], "tempMin": 6, "tempMax": 18, "formality": 2, "volumeL": 2.5 },
+    { "id": "sudadera", "es": "Sudadera", "en": "crewneck sweatshirt", "category": "top", "seasons": ["primavera", "otono", "invierno"], "tempMin": 4, "tempMax": 18, "formality": 1, "volumeL": 3 },
+    { "id": "capucha", "es": "Sudadera con capucha", "en": "hoodie", "category": "top", "seasons": ["primavera", "otono", "invierno"], "tempMin": 4, "tempMax": 18, "formality": 1, "volumeL": 3.5 },
+    { "id": "top", "es": "Top", "en": "crop top", "category": "top", "seasons": ["primavera", "verano"], "tempMin": 20, "tempMax": 38, "formality": 2, "volumeL": 0.5 },
+
+    { "id": "vaqueros", "es": "Vaqueros", "en": "denim jeans", "category": "bottom", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": 0, "tempMax": 26, "formality": 2, "volumeL": 3 },
+    { "id": "chino", "es": "Pantalón chino", "en": "chino trousers", "category": "bottom", "seasons": ["primavera", "verano", "otono"], "tempMin": 8, "tempMax": 28, "formality": 3, "volumeL": 2.5 },
+    { "id": "vestir", "es": "Pantalón de vestir", "en": "tailored dress trousers", "category": "bottom", "seasons": ["primavera", "otono", "invierno"], "tempMin": 4, "tempMax": 26, "formality": 4, "volumeL": 2.5 },
+    { "id": "chandal", "es": "Pantalón de chándal", "en": "jogger sweatpants", "category": "bottom", "seasons": ["primavera", "otono", "invierno"], "tempMin": 4, "tempMax": 22, "formality": 1, "volumeL": 2.5 },
+    { "id": "corto", "es": "Pantalón corto", "en": "shorts", "category": "bottom", "seasons": ["verano"], "tempMin": 22, "tempMax": 40, "formality": 1, "volumeL": 1.2 },
+    { "id": "falda", "es": "Falda", "en": "skirt", "category": "bottom", "seasons": ["primavera", "verano", "otono"], "tempMin": 14, "tempMax": 34, "formality": 3, "volumeL": 1.2 },
+    { "id": "leggings", "es": "Leggings", "en": "leggings", "category": "bottom", "seasons": ["primavera", "otono", "invierno"], "tempMin": 6, "tempMax": 24, "formality": 1, "volumeL": 1 },
+
+    { "id": "abrigo", "es": "Abrigo", "en": "long wool coat", "category": "outerwear", "seasons": ["otono", "invierno"], "tempMin": -10, "tempMax": 10, "formality": 4, "volumeL": 7 },
+    { "id": "gabardina", "es": "Gabardina", "en": "trench coat", "category": "outerwear", "seasons": ["primavera", "otono"], "tempMin": 6, "tempMax": 16, "formality": 4, "volumeL": 5 },
+    { "id": "plumifero", "es": "Plumífero", "en": "quilted puffer jacket", "category": "outerwear", "seasons": ["invierno"], "tempMin": -15, "tempMax": 8, "formality": 1, "volumeL": 6 },
+    { "id": "vaquera", "es": "Chaqueta vaquera", "en": "denim jacket", "category": "outerwear", "seasons": ["primavera", "otono"], "tempMin": 12, "tempMax": 20, "formality": 1, "volumeL": 3 },
+    { "id": "cuero", "es": "Cazadora de cuero", "en": "leather biker jacket", "category": "outerwear", "seasons": ["primavera", "otono"], "tempMin": 8, "tempMax": 18, "formality": 2, "volumeL": 4 },
+    { "id": "americana", "es": "Americana", "en": "tailored blazer", "category": "outerwear", "seasons": ["primavera", "otono", "invierno"], "tempMin": 10, "tempMax": 22, "formality": 4, "volumeL": 4 },
+    { "id": "impermeable", "es": "Chaqueta impermeable", "en": "waterproof rain jacket with hood", "category": "outerwear", "seasons": ["primavera", "otono", "invierno"], "tempMin": 4, "tempMax": 18, "formality": 1, "volumeL": 2.5 },
+    { "id": "chaleco", "es": "Chaleco", "en": "sleeveless vest gilet", "category": "outerwear", "seasons": ["primavera", "otono"], "tempMin": 8, "tempMax": 18, "formality": 2, "volumeL": 2 },
+    { "id": "sobrecamisa", "es": "Sobrecamisa", "en": "overshirt shacket", "category": "outerwear", "seasons": ["primavera", "otono"], "tempMin": 10, "tempMax": 20, "formality": 2, "volumeL": 2.5 },
+
+    { "id": "vestido", "es": "Vestido", "en": "dress", "category": "dress", "seasons": ["primavera", "verano", "otono"], "tempMin": 16, "tempMax": 34, "formality": 3, "volumeL": 1.8 },
+    { "id": "mono", "es": "Mono", "en": "jumpsuit", "category": "dress", "seasons": ["primavera", "verano"], "tempMin": 16, "tempMax": 32, "formality": 2, "volumeL": 2 },
+
+    { "id": "zapatillas", "es": "Zapatillas", "en": "sneakers", "category": "shoes", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": 0, "tempMax": 35, "formality": 1, "volumeL": 5 },
+    { "id": "zapatos", "es": "Zapatos de vestir", "en": "leather oxford dress shoes", "category": "shoes", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": 0, "tempMax": 32, "formality": 5, "volumeL": 4.5 },
+    { "id": "mocasines", "es": "Mocasines", "en": "loafers", "category": "shoes", "seasons": ["primavera", "verano", "otono"], "tempMin": 10, "tempMax": 34, "formality": 3, "volumeL": 4 },
+    { "id": "botas", "es": "Botas", "en": "lace-up boots", "category": "shoes", "seasons": ["otono", "invierno"], "tempMin": -15, "tempMax": 16, "formality": 2, "volumeL": 7 },
+    { "id": "botines", "es": "Botines", "en": "chelsea ankle boots", "category": "shoes", "seasons": ["otono", "invierno", "primavera"], "tempMin": -5, "tempMax": 18, "formality": 3, "volumeL": 5.5 },
+    { "id": "sandalias", "es": "Sandalias", "en": "sandals", "category": "shoes", "seasons": ["verano"], "tempMin": 20, "tempMax": 40, "formality": 1, "volumeL": 2 },
+
+    { "id": "bolso", "es": "Bolso", "en": "handbag", "category": "accessory", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": -20, "tempMax": 45, "formality": 3, "volumeL": 4 },
+    { "id": "mochila", "es": "Mochila", "en": "backpack", "category": "accessory", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": -20, "tempMax": 45, "formality": 1, "volumeL": 0 },
+    { "id": "cinturon", "es": "Cinturón", "en": "leather belt", "category": "accessory", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": -20, "tempMax": 45, "formality": 3, "volumeL": 0.3 },
+    { "id": "bufanda", "es": "Bufanda", "en": "knitted scarf", "category": "accessory", "seasons": ["otono", "invierno"], "tempMin": -20, "tempMax": 12, "formality": 2, "volumeL": 1 },
+    { "id": "gorro", "es": "Gorro", "en": "beanie hat", "category": "accessory", "seasons": ["invierno"], "tempMin": -20, "tempMax": 8, "formality": 1, "volumeL": 0.5 },
+    { "id": "gorra", "es": "Gorra", "en": "baseball cap", "category": "accessory", "seasons": ["primavera", "verano"], "tempMin": 14, "tempMax": 40, "formality": 1, "volumeL": 0.8 },
+    { "id": "corbata", "es": "Corbata", "en": "necktie", "category": "accessory", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": -20, "tempMax": 45, "formality": 5, "volumeL": 0.1 },
+    { "id": "gafas", "es": "Gafas de sol", "en": "sunglasses", "category": "accessory", "seasons": ["primavera", "verano"], "tempMin": -20, "tempMax": 45, "formality": 2, "volumeL": 0.3 },
+    { "id": "reloj", "es": "Reloj", "en": "wristwatch", "category": "accessory", "seasons": ["primavera", "verano", "otono", "invierno"], "tempMin": -20, "tempMax": 45, "formality": 3, "volumeL": 0.2 }
+  ],
+  "patterns": [
+    { "id": "liso", "es": "Liso", "en": "solid plain single color" },
+    { "id": "rayas", "es": "Rayas", "en": "striped" },
+    { "id": "cuadros", "es": "Cuadros", "en": "plaid checked" },
+    { "id": "floral", "es": "Floral", "en": "floral print" },
+    { "id": "lunares", "es": "Lunares", "en": "polka dot" },
+    { "id": "grafico", "es": "Estampado gráfico / logo", "en": "graphic print with logo" },
+    { "id": "camuflaje", "es": "Camuflaje", "en": "camouflage" },
+    { "id": "espiga", "es": "Espiga / pata de gallo", "en": "houndstooth herringbone tweed" },
+    { "id": "animal", "es": "Animal print", "en": "leopard animal print" },
+    { "id": "trenzado", "es": "Punto trenzado", "en": "cable knit textured" }
+  ],
+  "templates": {
+    "subcategory": ["a product photo of a {}", "a photo of a {}, clothing item"],
+    "pattern": ["a photo of a {} garment", "clothing with a {} pattern"]
+  }
+}

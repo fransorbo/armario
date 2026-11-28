@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.claude/
+prototipo-python/data/
+prototipo-python/.env
+__pycache__/
